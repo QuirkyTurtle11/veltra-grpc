@@ -2,8 +2,8 @@
 
 A production-ready [Yellowstone gRPC](https://github.com/rpcpool/yellowstone-grpc) client for
 Solana. Stream accounts, transactions, slots, and blocks over a **typed, self-healing**
-connection — automatic reconnect, subscription recovery, heartbeats, backoff, pooling, and
-failover — without ever touching protobuf or grpc-js internals.
+connection: automatic reconnect, subscription recovery, heartbeats, backoff, pooling, and
+failover, without ever touching protobuf or grpc-js internals.
 
 ```ts
 import { VeltraGrpc } from 'veltra-grpc'
@@ -21,7 +21,7 @@ stream.on('transaction', (tx) => console.log(tx.signature, 'in slot', tx.slot))
 
 The raw Yellowstone stream is a bare gRPC duplex: you decode protobuf yourself, and any
 network blip silently drops your subscription. Every serious consumer re-implements the same
-plumbing — reconnect loops, ping heartbeats, re-sending the subscribe request, decoding
+plumbing: reconnect loops, ping heartbeats, re-sending the subscribe request, decoding
 `bytes` fields to base58. `veltra-grpc` is that plumbing, done once and done right.
 
 ## Install
@@ -34,16 +34,16 @@ Requires Node.js 18+.
 
 ## Features
 
-- **Typed events** — `transaction`, `account`, `slot`, `block` with decoded base58
+- **Typed events**: `transaction`, `account`, `slot`, `block` with decoded base58
   signatures/pubkeys and numeric slots. No protobuf in your code.
 - **Automatic reconnect** with exponential backoff + jitter.
-- **Subscription recovery** — your subscribe request is re-sent on every reconnect, so the
+- **Subscription recovery**: your subscribe request is re-sent on every reconnect, so the
   stream resumes itself.
-- **Heartbeats** — application-level pings keep the stream alive through idle periods, on top
+- **Heartbeats**: application-level pings keep the stream alive through idle periods, on top
   of tuned TCP/HTTP2 keepalive.
-- **Failover** — pass multiple endpoints; the client rotates to the next on failure.
-- **Connection pooling** — spread many subscriptions across several channels.
-- **Authentication** — `x-token` handled for you.
+- **Failover**: pass multiple endpoints; the client rotates to the next on failure.
+- **Connection pooling**: spread many subscriptions across several channels.
+- **Authentication**: `x-token` handled for you.
 
 ## Quick start
 
@@ -118,11 +118,11 @@ stream.on('transaction', (tx) => {
 | `slot` | `SlotUpdate` | a slot update arrives |
 | `block` / `blockMeta` | `BlockUpdate` / `{ raw, filters }` | block data arrives |
 | `data` | raw `SubscribeUpdate` | every message (escape hatch) |
-| `connect` | — | connected or reconnected |
+| `connect` | none | connected or reconnected |
 | `reconnect` | `{ attempt, delayMs }` | a retry is scheduled |
 | `disconnect` | `{ error? }` | the connection dropped |
 | `error` | `Error` | a non-fatal error |
-| `close` | — | reconnection gave up (see `reconnect.maxAttempts`) |
+| `close` | none | reconnection gave up (see `reconnect.maxAttempts`) |
 
 Byte fields are decoded for you (`tx.signature`, `account.pubkey`, `account.owner` are base58);
 the untouched protobuf message is always on `.raw`.
@@ -166,7 +166,7 @@ await pool.closeAll()
 The Yellowstone client is a thin adapter over a **gRPC-agnostic resilience core**,
 `ResilientStream`. If you have a *different* gRPC bidi-streaming service and just want the
 reconnect / backoff / keepalive / failover / subscription-recovery machinery, use the core
-directly — you supply the proto, service, method, auth, and the request to (re)send on connect:
+directly. You supply the proto, service, method, auth, and the request to (re)send on connect:
 
 ```ts
 import { ResilientStream } from 'veltra-grpc'
