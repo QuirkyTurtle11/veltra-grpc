@@ -1,5 +1,8 @@
 {
-  "name": "veltra-grpc",
+  "name": "@veltradata/grpc",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.2",
   "description": "Production-ready Yellowstone gRPC client for Solana: typed streaming with automatic reconnect, subscription recovery, heartbeats, backoff, pooling, and failover.",
   "type": "module",

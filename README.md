@@ -6,7 +6,7 @@ connection: automatic reconnect, subscription recovery, heartbeats, backoff, poo
 failover, without ever touching protobuf or grpc-js internals.
 
 ```ts
-import { VeltraGrpc } from 'veltra-grpc'
+import { VeltraGrpc } from '@veltradata/grpc'
 
 const client = new VeltraGrpc({ endpoint: 'https://your-endpoint:443', token: 'x-token' })
 
@@ -27,7 +27,7 @@ plumbing: reconnect loops, ping heartbeats, re-sending the subscribe request, de
 ## Install
 
 ```bash
-npm install veltra-grpc
+npm install @veltradata/grpc
 ```
 
 Requires Node.js 18+.
@@ -48,7 +48,7 @@ Requires Node.js 18+.
 ## Quick start
 
 ```ts
-import { VeltraGrpc } from 'veltra-grpc'
+import { VeltraGrpc } from '@veltradata/grpc'
 
 const client = new VeltraGrpc({
   endpoint: process.env.GRPC_ENDPOINT!,
@@ -152,7 +152,7 @@ new VeltraGrpc({
 For lots of independent subscriptions, spread them across several channels:
 
 ```ts
-import { ConnectionPool } from 'veltra-grpc'
+import { ConnectionPool } from '@veltradata/grpc'
 
 const pool = new ConnectionPool({ endpoint, token, size: 4 })
 for (const wallet of wallets) {
@@ -169,7 +169,7 @@ reconnect / backoff / keepalive / failover / subscription-recovery machinery, us
 directly. You supply the proto, service, method, auth, and the request to (re)send on connect:
 
 ```ts
-import { ResilientStream } from 'veltra-grpc'
+import { ResilientStream } from '@veltradata/grpc'
 
 const stream = new ResilientStream({
   endpoints: ['https://host:443'],
