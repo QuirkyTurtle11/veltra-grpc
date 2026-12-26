@@ -75,6 +75,18 @@ GRPC_ENDPOINT=https://your-endpoint:443 GRPC_X_TOKEN=your-token \
   npx tsx examples/subscribe-slots.ts
 ```
 
+## Guides
+
+- [Getting started](./docs/getting-started.md)
+- [Transactions](./docs/transactions.md): wallet filters, token balance changes, logs
+- [Accounts](./docs/accounts.md): program accounts, decoding token accounts
+- [Slots and blocks](./docs/slots-and-blocks.md)
+- [Reconnection, errors and missed data](./docs/reconnection-and-errors.md)
+- [Running in production](./docs/production.md): many wallets, backpressure, stalls, shutdown
+- [Any gRPC service](./docs/any-grpc-service.md)
+- [API reference](./docs/api-reference.md)
+- [Troubleshooting](./docs/troubleshooting.md)
+
 ## Subscribing
 
 `subscribe(options)` accepts any combination of streams. Each accepts `true` (a sensible
@@ -118,7 +130,7 @@ stream.on('transaction', (tx) => {
 | `slot` | `SlotUpdate` | a slot update arrives |
 | `block` / `blockMeta` | `BlockUpdate` / `{ raw, filters }` | block data arrives |
 | `data` | raw `SubscribeUpdate` | every message (escape hatch) |
-| `connect` | none | connected or reconnected |
+| `connect` | none | the stream opened and your subscription was sent |
 | `reconnect` | `{ attempt, delayMs }` | a retry is scheduled |
 | `disconnect` | `{ error? }` | the connection dropped |
 | `error` | `Error` | a non-fatal error |

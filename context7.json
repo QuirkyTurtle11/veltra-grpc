@@ -1,4 +1,18 @@
 {
+  "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/quirkyturtle11/veltra-grpc",
-  "public_key": "pk_P0fCEvoCHxq6uUU8C4BU8"
+  "public_key": "pk_P0fCEvoCHxq6uUU8C4BU8",
+  "projectTitle": "Veltra gRPC",
+  "description": "Yellowstone gRPC client for Solana in TypeScript: stream transactions, accounts, slots and blocks with automatic reconnect, failover and connection pooling.",
+  "folders": [
+    "docs"
+  ],
+  "rules": [
+    "Install and import from @veltradata/grpc. It is ESM only and needs Node.js 18 or newer.",
+    "Always attach an 'error' listener to a stream. Node.js throws on an unhandled 'error' event.",
+    "Never write a reconnect loop or re-send a subscription. subscribe() does both until stream.close() is called.",
+    "Watch many wallets with one accountInclude list instead of one stream per wallet.",
+    "Updates sent while disconnected are not replayed. Backfill over RPC when nothing may be missed.",
+    "Fields not on the typed payloads are in .raw, with snake_case names and 64-bit integers as strings."
+  ]
 }
