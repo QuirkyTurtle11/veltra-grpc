@@ -90,7 +90,13 @@ export class ResilientStream extends EventEmitter {
     const endpoint = this.config.endpoints[this.endpointIndex % this.config.endpoints.length]
 
     this.connection = new Connection(endpoint, this.config.connection, {
-      onData: (update) => this.emit('data', update),
+      onData: (update) => {
+        // Only a message proves the server accepted us. Opening the stream is local and
+        // succeeds even against a dead host, so resetting there kept the attempt counter at
+        // zero: delays never grew and maxAttempts was never reached.
+        this.backoff.reset()
+        this.emit('data', update)
+      },
       onError: (error) => this.handleDisconnect(error),
       onEnd: () => this.handleDisconnect(),
     })
@@ -99,7 +105,6 @@ export class ResilientStream extends EventEmitter {
       this.connection.open()
       this.config.onOpen?.((msg) => this.connection?.write(msg))
       if (this.keepalive && this.connection) this.keepalive.start(this.connection)
-      this.backoff.reset()
       this.log.info?.('[resilient-grpc] connected', endpoint)
       this.emit('connect')
     } catch (error) {
@@ -133,6 +138,7 @@ export class ResilientStream extends EventEmitter {
       this.reconnectTimer = null
       this.connect()
     }, delayMs)
-    this.reconnectTimer.unref?.()
+    // Deliberately not unref'd: between connections this timer can be the only thing keeping
+    // the process alive, and without it a dropped stream ended the program with exit code 0.
   }
 }

@@ -125,6 +125,8 @@ export class Connection {
   close(): void {
     if (this.stream) {
       this.stream.removeAllListeners()
+      // Cancelling emits a CANCELLED error; with no listener left it would crash the process.
+      this.stream.on('error', () => {})
       try {
         this.stream.end()
         this.stream.cancel()
