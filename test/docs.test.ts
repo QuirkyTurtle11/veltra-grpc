@@ -4,14 +4,15 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
-/** Every TypeScript sample in docs/ must compile against the real source. */
+/** Every TypeScript sample in the README and docs/ must compile against the real source. */
 test('docs code samples type-check', () => {
   const root = fileURLToPath(new URL('..', import.meta.url))
   const samples = new Map<string, string>()
-  for (const file of readdirSync(`${root}docs`)) {
-    const blocks = readFileSync(`${root}docs/${file}`, 'utf8').matchAll(/```ts\n([\s\S]*?)```/g)
+  const files = ['README.md', ...readdirSync(`${root}docs`).map((f) => `docs/${f}`)]
+  for (const file of files) {
+    const blocks = readFileSync(`${root}${file}`, 'utf8').matchAll(/```ts\n([\s\S]*?)```/g)
     let n = 0
-    for (const [, code] of blocks) samples.set(`${root}docs/${file}.${++n}.ts`, code)
+    for (const [, code] of blocks) samples.set(`${root}${file}.${++n}.ts`, code)
   }
   assert.ok(samples.size > 20)
 
